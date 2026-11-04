@@ -1,0 +1,113 @@
+# 领域词典（86 条术语）——来源逐类/逐条标注（评审要求：词典须注明来源）。
+# 标注约定：
+#   【语料】= 出现在本选题语料 data/corpus/t5-protocol-rfc/（rfc-editor.org，抓取 2026-10-14）
+#            的 5 篇 RFC：791 / 768 / 8200 / 9293 / 2119；
+#   【补充】= TCP/IP 协议族通名，当前 5 篇语料未覆盖，行尾标注其定义性 RFC / IEEE 标准，
+#            供学生扩充语料时直接复用。
+
+Protocol:
+# 【语料·定义】TCP / UDP / IPv4 / IPv6 由语料中 4 篇 RFC 直接定义；
+# 【语料·提及】ICMP / ICMPv6 / TLS / SSH / PPP / IPsec 在语料正文出现（出处见行尾）；
+# 【补充】其余为协议族通名，标注定义性 RFC。
+- TCP            # RFC 9293（语料内）
+- UDP            # RFC 768（语料内）
+- IPv4           # RFC 791（语料内，题名 "Internet Protocol"）
+- IPv6           # RFC 8200（语料内）
+- ICMP           # RFC 792（补充）；语料 791/8200/9293 提及
+- ICMPv6         # RFC 4443（补充）；语料 8200/9293 提及
+- ARP            # RFC 826（补充）
+- BGP            # RFC 4271（补充）
+- OSPF           # RFC 2328（补充）
+- IS-IS          # RFC 1142 / ISO/IEC 10589（补充）
+- DNS            # RFC 1035（补充）
+- HTTP           # RFC 9110（补充）
+- HTTPS          # RFC 9110 §4.2.2 "https" 方案（补充）
+- TLS            # RFC 8446（补充）；语料 8200/9293 安全章节提及
+- QUIC           # RFC 9000（补充）
+- SCTP           # RFC 4960（补充）
+- DCCP           # RFC 4340（补充）
+- DHCP           # RFC 2131（补充）
+- NAT            # RFC 2663 术语（补充）
+- MPLS           # RFC 3031（补充）
+- RSVP           # RFC 2205（补充）
+- Ethernet       # IEEE 802.3（补充）
+- PPP            # RFC 1661（补充）；语料 8200 §5 引用提及
+- SMTP           # RFC 5321（补充）
+- SSH            # RFC 4251（补充）；语料 8200 §5 安全章节提及
+- SNMP           # RFC 3411（补充）
+- NTP            # RFC 5905（补充）
+- RTP            # RFC 3550（补充）
+- GRE            # RFC 2784（补充）
+- IPsec          # RFC 4301（补充）；语料 9293 §7 安全章节提及
+
+Layer:
+# 【语料·提及】Transport / Internet / Link Layer 见 RFC 8200；Application / Transport Layer 见 RFC 9293；
+# 【补充】Network Access / Physical（TCP/IP 五层口径）与 Session / Presentation（OSI 七层）
+#        及 5 个中文名为教科书通名（如 Tanenbaum《Computer Networks》、谢希仁《计算机网络》）。
+- Application Layer
+- Transport Layer
+- Internet Layer
+- Link Layer
+- Network Access Layer
+- Physical Layer
+- Session Layer
+- Presentation Layer
+- 应用层
+- 传输层
+- 网络层
+- 链路层
+- 物理层
+
+MessageField:
+# 【语料·定义】TCP 首部字段 → RFC 9293 §3（含 §3.1 的 ISN / MSS / 选项）；
+#              UDP 字段 → RFC 768；IPv4 字段 → RFC 791 §3.1；IPv6 字段 → RFC 8200 §3。
+- Checksum                  # RFC 768 / 791 §3.1 / 9293 §3（三个首部均有）
+- Sequence Number           # RFC 9293 §3
+- Acknowledgment Number     # RFC 9293 §3
+- Window                    # RFC 9293 §3
+- Flags                     # RFC 9293 §3（Control Bits）；791 §3.1 亦有
+- Options                   # RFC 9293 §3.1；791 §3.1 亦有
+- Source Port               # RFC 768 / 9293 §3
+- Destination Port          # RFC 768 / 9293 §3
+- Hop Limit                 # RFC 8200 §3
+- Traffic Class             # RFC 8200 §3
+- Flow Label                # RFC 8200 §3
+- Payload Length            # RFC 8200 §3
+- Next Header               # RFC 8200 §3
+- Header Length             # RFC 791 §3.1（IHL）；9293 §3 中对应 Data Offset
+- Urgent Pointer            # RFC 9293 §3
+- Data Offset               # RFC 9293 §3
+- Reserved                  # RFC 791 §3.1 / 9293 §3
+- Version                   # RFC 791 §3.1 / 8200 §3
+- Type of Service           # RFC 791 §3.1
+- Total Length              # RFC 791 §3.1
+- Identification            # RFC 791 §3.1
+- Fragment Offset           # RFC 791 §3.1
+- Time to Live              # RFC 791 §3.1
+- Protocol Number           # RFC 791 §3.1（Protocol 字段）；取值见 IANA 协议号注册表
+- Initial Sequence Number   # RFC 9293 §3.1
+- Maximum Segment Size      # RFC 9293 §3.1；语料 8200 §5 亦提及
+
+Extension:
+# 【语料·定义】IPv6 扩展首部 → RFC 8200 §4；TCP 选项 → RFC 9293 §3.1（含前身 RFC 7323 / 2018 条目）；
+# 【补充】Router Alert 当前语料未出现，标注定义性 RFC。
+- Extension Header            # RFC 8200 §4
+- Hop-by-Hop Options          # RFC 8200 §4.3
+- Router Alert                # RFC 2711（补充；语料未出现）
+- Timestamp Option            # RFC 791 §3.1（IPv4 选项）/ 9293 §3.1（TCP 选项）
+- Window Scale                # RFC 9293 §3.1（前身 RFC 7323）
+- Selective Acknowledgment    # RFC 9293 §3.1（前身 RFC 2018）
+- Path MTU Discovery          # RFC 8200 §5 / 8201；语料 9293 亦提及
+
+NormativeKeyword:
+# 全部 10 条为 RFC 2119 §1 定义的规范关键字（语料 rfc2119.txt 全文定义；其余 4 篇正文大量使用）。
+- MUST
+- MUST NOT
+- SHOULD
+- SHOULD NOT
+- MAY
+- REQUIRED
+- RECOMMENDED
+- OPTIONAL
+- NOT RECOMMENDED
+- SHALL
