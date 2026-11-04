@@ -1,0 +1,31 @@
+# 本组仓库（T2）忽略规则
+# 来源：kgcase 根 .gitignore 的 network/ 相关部分 + 本次实测补充（pip 临时目录）
+
+# --- 通用 ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+.env.local
+.idea/
+.vscode/
+
+# --- pip 临时解包目录（安装中断/失败会残留，实测一次留下 64 个共 162 MB）---
+pip-unpack-*/
+
+# --- 可再生中间产物 ---
+network/data/llm_cache/
+network/**/*.graphml
+
+# --- 受限数据：一律不入库（见 network/docs/数据分发与合规.md）---
+network/restricted/
+network/device-configs/
+network/lab-logs/
+*.pcap
+*.pcapng
+*.parquet
+*.pem
+*.key
+network/.env
