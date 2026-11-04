@@ -1,4 +1,4 @@
-# kgcourse-starter 依赖（Python >= 3.10）
+﻿# kgcourse-starter 依赖（Python >= 3.10）
 rdflib>=7.0        # 本体/RDF 导出与校验
 networkx>=3.0      # GraphML 导出
 scikit-learn>=1.3  # 方法B：模型抽取（离线最小实现）
