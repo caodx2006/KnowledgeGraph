@@ -69,6 +69,8 @@ def build_ontology_ttl(seed: dict) -> str:
         lines.append(f'    rdfs:label "{rel["label"]}"@zh ;')
         if rel.get("definition"):
             lines.append(f'    rdfs:comment "{rel["definition"]}"@zh ;')
+        if rel.get("source"):
+            lines.append(f'    rdfs:isDefinedBy "{rel["source"]}" ;')
         if rel.get("symmetric"):
             lines.append("    a owl:SymmetricProperty ;")
         if rel.get("transitive"):
@@ -84,6 +86,8 @@ def build_ontology_ttl(seed: dict) -> str:
         if attr.get("range"):
             lines.append(f"    rdfs:range :{attr['range']} ;")
         lines.append(f'    rdfs:label "{attr["label"]}"@zh ;')
+        if attr.get("source"):
+            lines.append(f'    rdfs:isDefinedBy "{attr["source"]}" ;')
         lines.append("    .")
         lines.append("")
     return "\n".join(lines)
