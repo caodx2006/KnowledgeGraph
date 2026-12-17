@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -25,11 +26,15 @@ async def run(topic: str) -> int:
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
 
+    # 跨平台（Windows/Linux）：使用当前解释器与继承环境，
+    # 避免原版硬编码 .venv/bin/python 与 PATH=/usr/bin:/bin 在 Windows 上失败
+    env = os.environ.copy()
+    env.setdefault("PYTHONUTF8", "1")
     params = StdioServerParameters(
-        command=str(ROOT / ".venv" / "bin" / "python"),
+        command=sys.executable,
         args=["-m", "kgc.mcp_server", "--topic", topic],
         cwd=str(ROOT),
-        env={"PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "HOME": str(Path.home())},
+        env=env,
     )
     failures = 0
     async with stdio_client(params) as (read, write):
@@ -57,10 +62,17 @@ async def run(topic: str) -> int:
             print(f"③ kg_stats    ok · 节点 {stats['node_count']} · 边 {stats['edge_count']}")
             print(f"   节点类型：{stats['node_types']}")
 
-            r = await session.call_tool("kg_neighbors", {"node": "TCP", "depth": 1,
-                                                        "relation": "has_field"})
+            # 按选题选择用于验证查询的实体/关系（T5 用 TCP/has_field，T2 用 CVE/has_weakness）
+            if topic.startswith("t2"):
+                probe_node, probe_rel = "CVE-2024-3400", "has_weakness"
+                path_a, path_b, missing = "CVE-2024-3400", "T1190", "LAN-Switch-01"
+            else:
+                probe_node, probe_rel = "TCP", "has_field"
+                path_a, path_b, missing = "RFC 9293", "Transport Layer", "GraphDB"
+            r = await session.call_tool("kg_neighbors", {"node": probe_node, "depth": 1,
+                                                        "relation": probe_rel})
             nb = json.loads(r.content[0].text)
-            print(f"④ kg_neighbors ok · TCP 的 has_field 三元组 {nb['count']} 条")
+            print(f"④ kg_neighbors ok · {probe_node} 的 {probe_rel} 三元组 {nb['count']} 条")
             for row in nb["triples"][:3]:
                 ev = (row.get("evidence") or "")[:60]
                 print(f"    {row['from']} --{row['relation']}--> {row['to']}  | 证据: {ev}")
@@ -68,11 +80,11 @@ async def run(topic: str) -> int:
                 print("   ✗ 三元组未携带证据，Agent 无法溯源")
                 failures += 1
 
-            r = await session.call_tool("kg_path", {"a": "RFC 9293", "b": "Transport Layer"})
+            r = await session.call_tool("kg_path", {"a": path_a, "b": path_b})
             p = json.loads(r.content[0].text)
             print(f"⑤ kg_path     ok · 路径 {p.get('nodes')} 关系 {p.get('relations')}")
 
-            r = await session.call_tool("kg_path", {"a": "RFC 9293", "b": "GraphDB"})
+            r = await session.call_tool("kg_path", {"a": path_a, "b": missing})
             p = json.loads(r.content[0].text)
             print(f"⑥ 不存在路径时返回 found={p.get('found')} → Agent 应答「图谱中无此知识」")
 
