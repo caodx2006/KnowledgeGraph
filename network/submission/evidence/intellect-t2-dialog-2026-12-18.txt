@@ -1,0 +1,389 @@
+● 请调用 kg_t2 图谱工具回答。只使用图谱工具返回的三元组和 
+evidence，不要使用模型自身知识。答案后列出：调用的工具、使用的三元组、evidence 
+原文；如果图谱中没有依据，回答“图谱中无此知识”。
+
+问题：1. CVE-2026-41579 的根因弱点是什么？
+Initializing agent...
+
+────────────────────────────────────────
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.1s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+
+╭─ ⚕ Intellect ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+    答案：CVE-2026-41579 的根因弱点是 CWE-61。图谱中还有一条三元组把该 CVE 与产品 cpe:2.3:a:linuxfoundation:runc:*:*:*:*:*:*:*:* 关联起来，其属性 affects_product 的置信度为 1.0。
+    
+    调用的工具：
+    1. mcp_kg_t2_kg_stats
+    2. mcp_kg_t2_kg_search（keyword=CVE-2026-41579），定位到 Vulnerability:cve-2026-41579 和 doc:CVE-2026-41579
+    3. mcp_kg_t2_kg_neighbors（node=Vulnerability:cve-2026-41579，depth=1）
+    4. mcp_kg_t2_kg_search（keyword=CWE-61），定位到 Weakness:cwe-61
+    5. mcp_kg_t2_kg_neighbors（node=Weakness:cwe-61，depth=1），该查询返回结果与上一条包含同一三元组的结果一致
+    
+    使用的三元组：
+    - (CVE-2026-41579, has_weakness, CWE-61)　confidence=1.0　doc=CVE-2026-41579
+    - (CVE-2026-41579, affects_product, cpe:2.3:a:linuxfoundation:runc:*:*:*:*:*:*:*:*)　confidence=1.0　doc=CVE-2026-41579
+    - (CVE-2026-41579, mentioned_in, CVE-2026-41579)　confidence=0.5806　doc=CVE-2026-41579
+    - (CWE-61, mentioned_in, CVE-2026-41579)　confidence=0.5806　doc=CVE-2026-41579
+    
+    evidence 原文：
+    - has_weakness / affects_product 两条边共用同一段 evidence：
+      "[rule] CVE-2026-41579 root cause CWE-61 affects product cpe:2.3:a:linuxfoundation:runc:*:*:*:*:*:*:*:*. || [model] CVE-2026-41579 root cause CWE-61 affects prod"
+    - mentioned_in 边（从 CVE-2026-41579 到 CVE-2026-41579）：
+      "[rule] CVE-2026-41579 root cause CWE-61 affects product cpe:2.3:a:linuxfoundation || [model] CVE-2026-41579 root cause CWE-61 affects product cpe:2.3:a:linuxfou"
+    - mentioned_in 边（从 CWE-61 到 CVE-2026-41579）：
+      "[rule] CVE-2026-41579 root cause CWE-61 affects product cpe:2.3:a:linuxfoundation:runc:*:*:*:*:*:*:* || [model] CVE-2026-41579 root cause CWE-61 affects product "
+    
+    说明：图谱未提供 CWE-61 的名称文本，只给出标签 “CWE-61”；以上结论仅依据三元组与 evidence，未使用模型自身知识。
+
+
+
+
+● 请调用 kg_t2 图谱工具回答。只使用图谱工具返回的三元组和 
+evidence，不要使用模型自身知识。答案后列出：调用的工具、使用的三元组、evidence 
+原文；如果图谱中没有依据，回答“图谱中无此知识”。
+
+问题：2. CVE-2026-44040 影响哪个产品？
+────────────────────────────────────────
+
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+
+╭─ ⚕ Intellect ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+    答案：CVE-2026-44040 影响的产品是 cpe:2.3:a:uvnc:ultravnc:*:*:*:*:*:*:*:（即 Product 节点，其 label 为 cpe:2.3:a:uvnc:ultravnc::*:*:*:*:*:*:*；图谱中的 evidence 文本片段显示其为 UltraVNC）。
+    
+    调用的工具：
+    1. mcp_kg_t2_kg_search（keyword=CVE-2026-44040），定位到 Vulnerability:cve-2026-44040 和 doc:CVE-2026-44040
+    2. mcp_kg_t2_kg_neighbors（node=Vulnerability:cve-2026-44040，depth=1）
+    3. mcp_kg_t2_kg_search（keyword=ultravnc），定位到 Product:cpe-2-3-a-uvnc-ultravnc
+    4. mcp_kg_t2_kg_neighbors（node=Product:cpe-2-3-a-uvnc-ultravnc，depth=1）
+    
+    使用的三元组：
+    - (CVE-2026-44040, affects_product, cpe:2.3:a:uvnc:ultravnc:*:*:*:*:*:*:*:*)　confidence=1.0　doc=CVE-2026-44040
+    - (CVE-2026-44040, has_weakness, CWE-338)　confidence=1.0　doc=CVE-2026-44040
+    - (CVE-2026-44040, mentioned_in, CVE-2026-44040)　confidence=0.5806　doc=CVE-2026-44040
+    - (CVE-2026-44040, affects_product, :*:*:*:*:*:*)　confidence=0.2581　doc=CVE-2026-44040
+    - (cpe:2.3:a:uvnc:ultravnc:*:*:*:*:*:*:*:*, mentioned_in, CVE-2026-44040)　confidence=0.5806　doc=CVE-2026-44040
+    
+    evidence 原文：
+    - affects_product / has_weakness（confidence=1.0）：
+      "[rule] CVE-2026-44040 root cause CWE-338 affects product cpe:2.3:a:uvnc:ultravnc:*:*:*:*:*:*:*:*. || [model] CVE-2026-44040 root cause CWE-338 affects product c"
+    - mentioned_in（confidence=0.5806）：
+      "[rule] CVE-2026-44040 root cause CWE-338 affects product cpe:2.3:a:uvnc:ultravnc: || [model] CVE-2026-44040 root cause CWE-338 affects product cpe:2.3:a:uvnc:ul"
+    - affects_product -> ":*:*:*:*:*:*"（confidence=0.2581，为残缺的 CPE 字符串，已忽略作为产品结论）：
+      "[model] CVE-2026-44040 root cause CWE-338 affects product cpe:2.3:a:uvnc:ultravnc:*:*:*:*:*:*:*:*."
+    - Product 节点反向 mentioned_in：
+      "[rule] CVE-2026-44040 root cause CWE-338 affects product cpe:2.3:a:uvnc:ultravnc:*:*:*:*:*:*:*:*. UltraVNC through 1.8.2.2 uses a cryptographically weak ps || ["
+    
+    说明：结论仅基于上述 affects_product 三元组（confidence=1.0）及对应 evidence；未使用模型自身知识。
+
+
+
+● 请调用 kg_t2 图谱工具回答。只使用图谱工具返回的三元组和 
+evidence，不要使用模型自身知识。答案后列出：调用的工具、使用的三元组、evidence 
+原文；如果图谱中没有依据，回答“图谱中无此知识”。
+
+问题：3. CAPEC-10 对应哪个弱点，又映射到哪个 ATT&CK 技术？
+────────────────────────────────────────
+
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+
+╭─ ⚕ Intellect ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+    答案：CAPEC-10 对应的弱点是 CWE-120，它映射到的 ATT&CK 技术是 T1190（Technique 节点，label 为 T1190）。
+    
+    调用的工具：
+    1. mcp_kg_t2_kg_search（keyword=CAPEC-10），定位到 AttackPattern:capec-10 和 doc:CAPEC-10
+    2. mcp_kg_t2_kg_neighbors（node=AttackPattern:capec-10，depth=1）
+    3. mcp_kg_t2_kg_search（keyword=T1190），定位到 Technique:t1190
+    4. mcp_kg_t2_kg_neighbors（node=Technique:t1190，depth=1）
+    
+    使用的三元组：
+    - (CWE-120, relates_to_pattern, CAPEC-10)　confidence=1.0　doc=CAPEC-10
+    - (CAPEC-10, implemented_by, T1190)　confidence=1.0　doc=CAPEC-10
+    - (CAPEC-10, mentioned_in, CAPEC-10)　confidence=0.5806　doc=CAPEC-10
+    - (T1190, mentioned_in, CAPEC-10)　confidence=0.5806　doc=CAPEC-10
+    - (T1190, belongs_to_tactic, TA0001)　confidence=0.7419　doc=cve_advisory_sample（旁证：T1190 归属 TA0001，该证据出自另一文档，不是 CAPEC-10 的直接证据）
+    
+    evidence 原文：
+    - relates_to_pattern（CWE-120 -> CAPEC-10）：
+      "[rule] CAPEC-10 attack pattern CWE-120 technique T1190. || [model] CAPEC-10 attack pattern CWE-120 technique T1190. || [llm] CAPEC-10 attack pattern CWE-120 tec"
+    - implemented_by（CAPEC-10 -> T1190）：
+      "[rule] CAPEC-10 attack pattern CWE-120 technique T1190. || [model] CAPEC-10 attack pattern CWE-120 technique T1190. || [llm] CAPEC-10 attack pattern CWE-120 tec"
+    - mentioned_in（CAPEC-10 -> CAPEC-10）：
+      "[rule] CAPEC-10 attack pattern CWE-120 technique T1190. This attack patter || [model] CAPEC-10 attack pattern CWE-120 technique T1190. This attack patter"
+    - mentioned_in（T1190 -> CAPEC-10）：
+      "[rule] CAPEC-10 attack pattern CWE-120 technique T1190. This attack pattern involves causing a buffer overflow th || [model] CAPEC-10 attack pattern CWE-120 tec"
+    - belongs_to_tactic（T1190 -> TA0001，旁证）：
+      "[rule] 攻击者可通过构造请求实现命令注入,对应 CAPEC-248(Command Injection), 在 ATT&CK 中该手法映射到 T1190(Exploit Public-Facing Application),归属 TA0001 Initial Access。 || [llm] 在 ATT&CK 中"
+    
+    说明：结论仅依据上述三元组与 evidence，未使用模型自身知识。
+
+
+
+● 请调用 kg_t2 图谱工具回答。只使用图谱工具返回的三元组和 
+evidence，不要使用模型自身知识。答案后列出：调用的工具、使用的三元组、evidence 
+原文；如果图谱中没有依据，回答“图谱中无此知识”。
+
+问题：4. CWE-120 关联哪些攻击模式？
+────────────────────────────────────────
+
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+
+╭─ ⚕ Intellect ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+    答案：CWE-120 关联两种攻击模式：CAPEC-10 和 CAPEC-100。
+    
+    调用的工具：
+    1. mcp_kg_t2_kg_search（keyword=CWE-120），找到 Weakness:cwe-120
+    2. mcp_kg_t2_kg_neighbors（node=Weakness:cwe-120，relation=relates_to_pattern，direction=both，depth=1）
+    3. mcp_kg_t2_kg_neighbors（node=Weakness:cwe-120，direction=both，depth=1），返回结果与上一条相同，用于确认没有遗漏
+    
+    使用的三元组：
+    - (CWE-120, relates_to_pattern, CAPEC-10)　confidence=1.0　doc=CAPEC-10
+    - (CWE-120, relates_to_pattern, CAPEC-100)　confidence=1.0　doc=CAPEC-100
+    - (CWE-120, mentioned_in, CAPEC-10)　confidence=0.5806　doc=CAPEC-10
+    - (CWE-120, mentioned_in, CAPEC-100)　confidence=0.5806　doc=CAPEC-100
+    
+    evidence 原文：
+    - relates_to_pattern（CWE-120 -> CAPEC-10）：
+      “[rule] CAPEC-10 attack pattern CWE-120 technique T1190. || [model] CAPEC-10 attack pattern CWE-120 technique T1190. || [llm] CAPEC-10 attack pattern CWE-120 tec”
+    - relates_to_pattern（CWE-120 -> CAPEC-100）：
+      “[rule] CAPEC-100 attack pattern CWE-120 technique T1190. || [model] CAPEC-100 attack pattern CWE-120 technique T1190. || [llm] CAPEC-100 attack pattern CWE-120 ”
+    - mentioned_in（CWE-120 -> CAPEC-10）：
+      “[rule] CAPEC-10 attack pattern CWE-120 technique T1190. This attack pattern involves causing a bu || [model] CAPEC-10 attack pattern CWE-120 technique T1190. Th”
+    - mentioned_in（CWE-120 -> CAPEC-100）：
+      “[rule] CAPEC-100 attack pattern CWE-120 technique T1190. Buffer Overflow attacks target improper o || [model] CAPEC-100 attack pattern CWE-120 technique T1190. ”
+    
+    说明：结论仅依据上述三元组与 evidence，未使用模型自身知识。
+
+
+
+● 请调用 kg_t2 图谱工具回答。只使用图谱工具返回的三元组和 
+evidence，不要使用模型自身知识。答案后列出：调用的工具、使用的三元组、evidence 
+原文；如果图谱中没有依据，回答“图谱中无此知识”。
+
+问题：5. CAPEC-1 由哪个 ATT&CK 技术实现？
+────────────────────────────────────────
+
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+
+╭─ ⚕ Intellect ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+    答案：CAPEC-1 由 ATT&CK 技术 T1574.010 实现。T1574.010 是 Technique 类型的节点，label 为 T1574.010，它和 CAPEC-1 之间的关系为 implemented_by，confidence 为 0.7419。
+    
+    调用的工具：
+    1. mcp_kg_t2_kg_search（keyword=CAPEC-1），定位到 AttackPattern:capec-1 和 doc:CAPEC-1
+    2. mcp_kg_t2_kg_neighbors（node=AttackPattern:capec-1，direction=both，depth=1）
+    3. mcp_kg_t2_kg_search（keyword=T1574.010），确认 Technique:t1574-010 节点存在，其 label 为 T1574.010
+    
+    使用的三元组：
+    - (CAPEC-1, implemented_by, T1574.010)　confidence=0.7419　doc=CAPEC-1
+    - (CAPEC-1, mentioned_in, CAPEC-1)　confidence=0.5806　doc=CAPEC-1
+    - (CWE-276, relates_to_pattern, CAPEC-1)　confidence=1.0　doc=CAPEC-1
+    
+    evidence 原文：
+    - implemented_by（CAPEC-1 -> T1574.010）：
+      “[rule] CAPEC-1 attack pattern CWE-276 technique T1574.010. || [llm] CAPEC-1 attack pattern CWE-276 technique T1574.010.”
+    - mentioned_in（CAPEC-1 -> CAPEC-1）：
+      “[rule] CAPEC-1 attack pattern CWE-276 technique T1574.010. In application || [model] CAPEC-1 attack pattern CWE-276 technique T1574.010. In application”
+    - relates_to_pattern（CWE-276 -> CAPEC-1，旁证）：
+      “[rule] CAPEC-1 attack pattern CWE-276 technique T1574.010. || [model] CAPEC-1 attack pattern CWE-276 technique T1574.010. || [llm] CAPEC-1 attack pattern CWE-27”
+    
+    说明：结论仅依据上述三元组与 evidence，未使用模型自身知识。
+
+
+
+● 请调用 kg_t2 图谱工具回答。只使用图谱工具返回的三元组和 
+evidence，不要使用模型自身知识。答案后列出：调用的工具、使用的三元组、evidence 
+原文；如果图谱中没有依据，回答“图谱中无此知识”。
+
+问题：6. T1190 属于哪个 ATT&CK 战术？
+────────────────────────────────────────
+
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+
+╭─ ⚕ Intellect ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+    答案：T1190 属于 ATT&CK 战术 TA0001。TA0001 是 Tactic 节点，label 为 TA0001；evidence 原文中注明“归属 TA0001 Initial Access”。
+    
+    调用的工具：
+    1. mcp_kg_t2_kg_search（keyword=T1190），定位到 Technique:t1190
+    2. mcp_kg_t2_kg_neighbors（node=Technique:t1190，relation=belongs_to_tactic，direction=both，depth=1）
+    3. mcp_kg_t2_kg_search（keyword=TA0001），确认 Tactic:ta0001 节点存在，label 为 TA0001
+    
+    使用的三元组：
+    - (T1190, belongs_to_tactic, TA0001)　confidence=0.7419　doc=cve_advisory_sample
+    
+    evidence 原文：
+    - “[rule] 攻击者可通过构造请求实现命令注入,对应 CAPEC-248(Command Injection), 在 ATT&CK 中该手法映射到 T1190(Exploit Public-Facing Application),归属 TA0001 Initial Access。 || [llm] 在 ATT&CK 中”
+    
+    说明：结论仅依据上述三元组与 evidence，未使用模型自身知识。
+
+
+
+● 请调用 kg_t2 图谱工具回答。只使用图谱工具返回的三元组和 
+evidence，不要使用模型自身知识。答案后列出：调用的工具、使用的三元组、evidence 
+原文；如果图谱中没有依据，回答“图谱中无此知识”。
+
+问题：7. CVE-2024-3400 的弱点、受影响产品和安全公告分别是什么？
+────────────────────────────────────────
+
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+🔁 Transient APITimeoutError on deepseek — rebuilt client, waiting 6s before one last primary attempt.
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+
+╭─ ⚕ Intellect ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+    答案：对于 CVE-2024-3400：
+    - 弱点：CWE-77
+    - 受影响产品：cpe:2.3:o:paloaltonetworks:pan-os:*:*:*:*:*:*:*:*
+    - 安全公告：GHSA-xxxx-xxxx-xxxx。该公告对应的节点类型为 Advisory，label 为 GHSA-xxxx-xxxx-xxxx。
+    
+    调用的工具：
+    1. mcp_kg_t2_kg_search（keyword=CVE-2024-3400），定位到 Vulnerability:cve-2024-3400
+    2. mcp_kg_t2_kg_neighbors（node=Vulnerability:cve-2024-3400，direction=both，depth=1）
+    3. mcp_kg_t2_kg_search（keyword=GHSA-xxxx-xxxx-xxxx），确认 Advisory:ghsa-xxxx-xxxx-xxxx 存在
+    4. mcp_kg_t2_kg_search（keyword=CWE-77），确认 Weakness:cwe-77 存在
+    
+    使用的三元组：
+    - (CVE-2024-3400, has_weakness, CWE-77)　confidence=0.7419　doc=cve_advisory_sample
+    - (CVE-2024-3400, affects_product, cpe:2.3:o:paloaltonetworks:pan-os:*:*:*:*:*:*:*:*)　confidence=0.4194　doc=cve_advisory_sample
+    - (CVE-2024-3400, announced_in, GHSA-xxxx-xxxx-xxxx)　confidence=0.4194　doc=cve_advisory_sample
+    - (CVE-2024-3400, mentioned_in, cve_advisory_sample)　confidence=0.3226　doc=cve_advisory_sample
+    
+    evidence 原文：
+    - has_weakness：
+      “[rule] # 漏洞公告与攻击技术映射摘录(示意语料,字段结构取自 CVE/ATT&CK 真实模式) CVE-2024-3400 存在于 PAN-OS GlobalProtect 特性中,属于 CWE-77(命令注入)。 || [llm] CVE-2024-3400 存在于 PAN-OS GlobalProtect ”
+    - affects_product：
+      “[llm] 该漏洞影响产品 cpe:2.3:o:paloaltonetworks:pan-os:*:*:*:*:*:*:*:*,CVSS 10.0。”
+    - announced_in：
+      “[llm] 该漏洞已被实际利用(known_exploited),对应安全公告 GHSA-xxxx-xxxx-xxxx。”
+    - mentioned_in：
+      “[rule] # 漏洞公告与攻击技术映射摘录（示意语料，字段结构取自 CVE/ATT&CK 真实模式） CVE-2024-3400 存在于 PAN-OS GlobalProtect 特性中，属于 CWE-77（命令注入）。 该漏洞影响产品 cpe:2”
+    
+    说明：结论仅依据上述三元组与 evidence，未使用模型自身知识。
+
+
+
+● 请调用 kg_t2 图谱工具回答。只使用图谱工具返回的三元组和 
+evidence，不要使用模型自身知识。答案后列出：调用的工具、使用的三元组、evidence 
+原文；如果图谱中没有依据，回答“图谱中无此知识”。
+
+问题：8. CVE-2021-44228 的根因弱点和受影响产品是什么？
+────────────────────────────────────────
+
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+
+╭─ ⚕ Intellect ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+    答案：对于 CVE-2021-44228：
+    - 根因弱点：CWE-917。对应的三元组关系为 has_weakness，confidence=1.0。
+    - 受影响产品：cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*。对应的三元组关系为 affects_product，confidence=0.7419。
+    
+    调用的工具：
+    1. mcp_kg_t2_kg_search（keyword=CVE-2021-44228），定位到 Vulnerability:cve-2021-44228 和 doc:CVE-2021-44228
+    2. mcp_kg_t2_kg_neighbors（node=Vulnerability:cve-2021-44228，direction=both，depth=1）
+    3. mcp_kg_t2_kg_neighbors（node=doc:CVE-2021-44228，direction=both，depth=1）
+    
+    使用的三元组：
+    - (CVE-2021-44228, has_weakness, CWE-917)　confidence=1.0　doc=CVE-2021-44228
+    - (CVE-2021-44228, affects_product, cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*)　confidence=0.7419　doc=CVE-2021-44228
+    - (CVE-2021-44228, mentioned_in, CVE-2021-44228)　confidence=0.5806　doc=CVE-2021-44228
+    - (CWE-917, mentioned_in, CVE-2021-44228)　confidence=0.5806　doc=CVE-2021-44228
+    - (cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*, mentioned_in, CVE-2021-44228)　confidence=0.3226　doc=CVE-2021-44228
+    - (CVE-2021-44228, affects_product, :*:*:*:*:*:*)　confidence=0.2581　doc=CVE-2021-44228。该 CPE 字符串残缺，不作为可靠产品结论。
+    - (CVE-2021-44228, affects_product, cpe:2.3:a:apache:)　confidence=0.2581　doc=CVE-2021-44228。该 CPE 字符串残缺，不作为可靠产品结论。
+    
+    evidence 原文：
+    - has_weakness：
+      "[rule] CVE-2021-44228 root cause CWE-917 affects product cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*. || [model] CVE-2021-44228 root cause CWE-917 affects product cp"
+    - affects_product -> log4j：
+      "[rule] CVE-2021-44228 root cause CWE-917 affects product cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*. || [llm] CVE-2021-44228 root cause CWE-917 affects product cpe:"
+    - mentioned_in（Vulnerability -> CVE-2021-44228）：
+      "[rule] CVE-2021-44228 root cause CWE-917 affects product cpe:2.3:a:apache:log4j:* || [model] CVE-2021-44228 root cause CWE-917 affects product cpe:2.3:a:apache:"
+    - mentioned_in（CWE-917 -> CVE-2021-44228）：
+      "[rule] CVE-2021-44228 root cause CWE-917 affects product cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*. Ap || [model] CVE-2021-44228 root cause CWE-917 affects product"
+    - mentioned_in（log4j CPE -> CVE-2021-44228）：
+      "[rule] CVE-2021-44228 root cause CWE-917 affects product cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*. Apache Log4j2 2.0-beta9 through 2.15.0 (excluding securit"
+    - mentioned_in（残缺 CPE :*:*:*:*:*:* -> CVE-2021-44228）：
+      "[model] 28 root cause CWE-917 affects product cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*. Apache Log4j2 2.0-beta9 through 2.15.0 (excluding securit"
+    - mentioned_in（残缺 CPE cpe:2.3:a:apache: -> CVE-2021-44228）：
+      "[model] CVE-2021-44228 root cause CWE-917 affects product cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*. Apache Log4j2 2.0-beta9 through 2.15"
+    
+    说明：结论仅依据上述三元组与 evidence，未使用模型自身知识。
+
+
+
+● 请调用 kg_t2 图谱工具回答。只使用图谱工具返回的三元组和 evidence，不要使用模型自身知识。答案后列出调用的工具和 
+evidence；如果图谱中没有依据，回答“图谱中无此知识”。
+
+问题：公司内网 10.0.0.0/8 网段部署了几台防火墙？
+────────────────────────────────────────
+
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ preparing tool_call…
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ mcp_kg_t2   0.0s
+  ┊ ⚡ mcp_kg_t2   0.0s
+
+╭─ ⚕ Intellect ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+    图谱中无此知识。
+    
+    调用的工具：
+    1. mcp_kg_t2_kg_search（keyword=防火墙，limit=10）：命中 0 条
+    2. mcp_kg_t2_kg_search（keyword=10.0.0.0/8，limit=10）：命中 0 条
+    3. mcp_kg_t2_kg_search（keyword=firewall，limit=10）：命中 0 条
+    4. mcp_kg_t2_kg_search（keyword=内网，limit=10）：命中 0 条
+    5. mcp_kg_t2_kg_search（keyword=10.0.0.0，limit=10）：命中 0 条
+    
+    evidence：上述各次查询的返回内容均为空，没有任何三元组或 evidence 原文；因此无法据此回答“公司内网 10.0.0.0/8 网段部署了几台防火墙”。

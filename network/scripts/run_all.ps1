@@ -46,7 +46,7 @@ Step "2. 方法A 规则/词典"
 & $py -m kgc.rule --topic $Topic
 
 Step "3. 方法B 模型"
-& $py -m kgc.model --topic $Topic --min-prob 0.6
+& $py -m kgc.model --topic $Topic --min-prob 0.5 --cv
 
 Step "4. 方法C LLM（离线产物）"
 $short = ($Topic -split '-')[0]

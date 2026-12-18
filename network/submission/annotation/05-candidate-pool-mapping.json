@@ -1,0 +1,809 @@
+{
+  "seed": 20261218,
+  "pool_size": 80,
+  "reference_gold_count": 60,
+  "negative_count": 20,
+  "instruction": "内部映射文件：标注完成前不要打开；负例只用于一致性检验，不进入 gold.jsonl。",
+  "items": [
+    {
+      "candidate_id": "T2-001",
+      "source": "negative",
+      "doc": "CVE-2024-6387",
+      "kind": "关系",
+      "content": "CVE-2024-6387 --affects_product--> cpe:2.3:o:microsoft:windows_server_2016:-:*:*:*:*:*:*:*",
+      "negative_reason": "原文产品是 openbsd:openssh，不是 windows_server_2016",
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-002",
+      "source": "reference_gold",
+      "doc": "cve_advisory_sample",
+      "kind": "关系",
+      "content": "CAPEC-248 --implemented_by--> T1190",
+      "gold_index": 28,
+      "head_type": "AttackPattern",
+      "tail_type": "Technique"
+    },
+    {
+      "candidate_id": "T2-003",
+      "source": "reference_gold",
+      "doc": "CVE-2021-26855",
+      "kind": "关系",
+      "content": "CVE-2021-26855 --has_weakness--> CWE-918",
+      "gold_index": 40,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-004",
+      "source": "negative",
+      "doc": "CVE-2026-41579",
+      "kind": "关系",
+      "content": "CVE-2026-41579 --has_weakness--> CWE-79",
+      "negative_reason": "原文 first line 写 CWE-61，不含 CWE-79",
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-005",
+      "source": "reference_gold",
+      "doc": "CVE-2022-22965",
+      "kind": "关系",
+      "content": "CVE-2022-22965 --affects_product--> cpe:2.3:a:vmware:spring_framework:*:*:*:*:*:*:*:*",
+      "gold_index": 47,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-006",
+      "source": "reference_gold",
+      "doc": "CVE-2021-44228",
+      "kind": "关系",
+      "content": "CVE-2021-44228 --affects_product--> cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*",
+      "gold_index": 43,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-007",
+      "source": "reference_gold",
+      "doc": "CVE-2026-53488",
+      "kind": "关系",
+      "content": "CVE-2026-53488 --has_weakness--> CWE-20",
+      "gold_index": 7,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-008",
+      "source": "reference_gold",
+      "doc": "CVE-2026-57963",
+      "kind": "关系",
+      "content": "CVE-2026-57963 --has_weakness--> CWE-79",
+      "gold_index": 11,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-009",
+      "source": "reference_gold",
+      "doc": "CAPEC-100",
+      "kind": "关系",
+      "content": "CAPEC-100 --implemented_by--> T1190",
+      "gold_index": 18,
+      "head_type": "AttackPattern",
+      "tail_type": "Technique"
+    },
+    {
+      "candidate_id": "T2-010",
+      "source": "reference_gold",
+      "doc": "CVE-2022-22965",
+      "kind": "关系",
+      "content": "CVE-2022-22965 --has_weakness--> CWE-94",
+      "gold_index": 46,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-011",
+      "source": "reference_gold",
+      "doc": "cve_advisory_sample",
+      "kind": "关系",
+      "content": "CWE-77 --relates_to_pattern--> CAPEC-248",
+      "gold_index": 27,
+      "head_type": "Weakness",
+      "tail_type": "AttackPattern"
+    },
+    {
+      "candidate_id": "T2-012",
+      "source": "reference_gold",
+      "doc": "CVE-2024-6387",
+      "kind": "关系",
+      "content": "CVE-2024-6387 --has_weakness--> CWE-362",
+      "gold_index": 56,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-013",
+      "source": "negative",
+      "doc": "CVE-2021-44228",
+      "kind": "关系",
+      "content": "CVE-2021-44228 --has_weakness--> CWE-78",
+      "negative_reason": "原文写 CWE-917，不含 CWE-78",
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-014",
+      "source": "reference_gold",
+      "doc": "CVE-2023-23397",
+      "kind": "关系",
+      "content": "CVE-2023-23397 --affects_product--> cpe:2.3:a:microsoft:outlook:2013:sp1:*:*:-:*:*:*",
+      "gold_index": 51,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-015",
+      "source": "reference_gold",
+      "doc": "cve_advisory_sample",
+      "kind": "实体",
+      "content": "实体 Mitigation：network segmentation",
+      "gold_index": 32,
+      "head_type": null,
+      "tail_type": null
+    },
+    {
+      "candidate_id": "T2-016",
+      "source": "reference_gold",
+      "doc": "CAPEC-10",
+      "kind": "关系",
+      "content": "CAPEC-10 --implemented_by--> T1190",
+      "gold_index": 16,
+      "head_type": "AttackPattern",
+      "tail_type": "Technique"
+    },
+    {
+      "candidate_id": "T2-017",
+      "source": "reference_gold",
+      "doc": "CAPEC-102",
+      "kind": "关系",
+      "content": "CAPEC-102 --implemented_by--> T1190",
+      "gold_index": 22,
+      "head_type": "AttackPattern",
+      "tail_type": "Technique"
+    },
+    {
+      "candidate_id": "T2-018",
+      "source": "reference_gold",
+      "doc": "CVE-2026-44041",
+      "kind": "关系",
+      "content": "CVE-2026-44041 --affects_product--> cpe:2.3:a:uvnc:ultravnc:*:*:*:*:*:*:*:*",
+      "gold_index": 6,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-019",
+      "source": "negative",
+      "doc": "CAPEC-103",
+      "kind": "关系",
+      "content": "CAPEC-103 --relates_to_pattern--> CWE-89",
+      "negative_reason": "原文关系是 CWE-1021→CAPEC-103，不含 CWE-89",
+      "head_type": "AttackPattern",
+      "tail_type": "AttackPattern"
+    },
+    {
+      "candidate_id": "T2-020",
+      "source": "reference_gold",
+      "doc": "CVE-2025-0282",
+      "kind": "关系",
+      "content": "CVE-2025-0282 --affects_product--> cpe:2.3:a:ivanti:connect_secure:22.7:r2:*:*:*:*:*:*",
+      "gold_index": 59,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-021",
+      "source": "negative",
+      "doc": "CAPEC-1",
+      "kind": "关系",
+      "content": "CAPEC-1 --relates_to_pattern--> CWE-276",
+      "negative_reason": "方向反了：本体要求 Weakness→AttackPattern；原文 gold 方向是 CWE-276→CAPEC-1",
+      "head_type": "AttackPattern",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-022",
+      "source": "reference_gold",
+      "doc": "CVE-2022-26134",
+      "kind": "关系",
+      "content": "CVE-2022-26134 --affects_product--> cpe:2.3:a:atlassian:confluence_server:*:*:*:*:*:*:*:*",
+      "gold_index": 49,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-023",
+      "source": "reference_gold",
+      "doc": "CVE-2021-44228",
+      "kind": "关系",
+      "content": "CVE-2021-44228 --has_weakness--> CWE-917",
+      "gold_index": 42,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-024",
+      "source": "reference_gold",
+      "doc": "CVE-2026-41579",
+      "kind": "关系",
+      "content": "CVE-2026-41579 --has_weakness--> CWE-61",
+      "gold_index": 1,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-025",
+      "source": "negative",
+      "doc": "CVE-2022-22965",
+      "kind": "关系",
+      "content": "CVE-2022-22965 --affects_product--> cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*",
+      "negative_reason": "原文产品是 vmware:spring_framework，不是 log4j",
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-026",
+      "source": "reference_gold",
+      "doc": "cve_advisory_sample",
+      "kind": "实体",
+      "content": "实体 DetectionRule：sigma pan-os-command-injection",
+      "gold_index": 31,
+      "head_type": null,
+      "tail_type": null
+    },
+    {
+      "candidate_id": "T2-027",
+      "source": "reference_gold",
+      "doc": "CVE-2021-26855",
+      "kind": "关系",
+      "content": "CVE-2021-26855 --affects_product--> cpe:2.3:a:microsoft:exchange_server:2013:cumulative_update_21:*:*:*:*:*:*",
+      "gold_index": 41,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-028",
+      "source": "reference_gold",
+      "doc": "CAPEC-10",
+      "kind": "关系",
+      "content": "CWE-120 --relates_to_pattern--> CAPEC-10",
+      "gold_index": 15,
+      "head_type": "Weakness",
+      "tail_type": "AttackPattern"
+    },
+    {
+      "candidate_id": "T2-029",
+      "source": "reference_gold",
+      "doc": "cve_advisory_sample",
+      "kind": "关系",
+      "content": "T1190 --belongs_to_tactic--> TA0001",
+      "gold_index": 29,
+      "head_type": "Technique",
+      "tail_type": "Tactic"
+    },
+    {
+      "candidate_id": "T2-030",
+      "source": "negative",
+      "doc": "CAPEC-102",
+      "kind": "关系",
+      "content": "CAPEC-102 --implemented_by--> T1059",
+      "negative_reason": "原文技术是 T1190，不是 T1059",
+      "head_type": "AttackPattern",
+      "tail_type": "Technique"
+    },
+    {
+      "candidate_id": "T2-031",
+      "source": "negative",
+      "doc": "CVE-2021-26855",
+      "kind": "关系",
+      "content": "CWE-918 --relates_to_pattern--> CAPEC-248",
+      "negative_reason": "原文没有 CAPEC-248（CWE-918 在原文出现，但 relates_to_pattern 的 CAPEC 尾实体未出现）",
+      "head_type": "Weakness",
+      "tail_type": "AttackPattern"
+    },
+    {
+      "candidate_id": "T2-032",
+      "source": "negative",
+      "doc": "cve_advisory_sample",
+      "kind": "关系",
+      "content": "cve_advisory_sample --affects_product--> cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*",
+      "negative_reason": "原文产品是 paloaltonetworks:pan-os，不是 log4j",
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-033",
+      "source": "reference_gold",
+      "doc": "CVE-2026-53488",
+      "kind": "关系",
+      "content": "CVE-2026-53488 --affects_product--> cpe:2.3:a:linuxfoundation:containerd:*:*:*:*:*:*:*:*",
+      "gold_index": 8,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-034",
+      "source": "reference_gold",
+      "doc": "CVE-2024-21762",
+      "kind": "关系",
+      "content": "CVE-2024-21762 --affects_product--> cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:*",
+      "gold_index": 55,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-035",
+      "source": "reference_gold",
+      "doc": "CAPEC-103",
+      "kind": "关系",
+      "content": "CWE-1021 --relates_to_pattern--> CAPEC-103",
+      "gold_index": 23,
+      "head_type": "Weakness",
+      "tail_type": "AttackPattern"
+    },
+    {
+      "candidate_id": "T2-036",
+      "source": "reference_gold",
+      "doc": "CVE-2026-44040",
+      "kind": "关系",
+      "content": "CVE-2026-44040 --affects_product--> cpe:2.3:a:uvnc:ultravnc:*:*:*:*:*:*:*:*",
+      "gold_index": 4,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-037",
+      "source": "reference_gold",
+      "doc": "cve_advisory_sample",
+      "kind": "关系",
+      "content": "CVE-2024-3400 --has_weakness--> CWE-77",
+      "gold_index": 25,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-038",
+      "source": "reference_gold",
+      "doc": "CAPEC-1",
+      "kind": "关系",
+      "content": "CWE-276 --relates_to_pattern--> CAPEC-1",
+      "gold_index": 13,
+      "head_type": "Weakness",
+      "tail_type": "AttackPattern"
+    },
+    {
+      "candidate_id": "T2-039",
+      "source": "reference_gold",
+      "doc": "CVE-2022-1388",
+      "kind": "关系",
+      "content": "CVE-2022-1388 --has_weakness--> CWE-306",
+      "gold_index": 44,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-040",
+      "source": "reference_gold",
+      "doc": "CVE-2024-21762",
+      "kind": "关系",
+      "content": "CVE-2024-21762 --has_weakness--> CWE-787",
+      "gold_index": 54,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-041",
+      "source": "reference_gold",
+      "doc": "CAPEC-103",
+      "kind": "关系",
+      "content": "CAPEC-103 --implemented_by--> T1190",
+      "gold_index": 24,
+      "head_type": "AttackPattern",
+      "tail_type": "Technique"
+    },
+    {
+      "candidate_id": "T2-042",
+      "source": "reference_gold",
+      "doc": "CVE-2022-1388",
+      "kind": "关系",
+      "content": "CVE-2022-1388 --affects_product--> cpe:2.3:a:f5:big-ip_access_policy_manager:*:*:*:*:*:*:*:*",
+      "gold_index": 45,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-043",
+      "source": "negative",
+      "doc": "cve_advisory_sample",
+      "kind": "关系",
+      "content": "cve_advisory_sample --has_weakness--> CWE-306",
+      "negative_reason": "原文写 CWE-77，不含 CWE-306",
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-044",
+      "source": "reference_gold",
+      "doc": "CVE-2022-26134",
+      "kind": "关系",
+      "content": "CVE-2022-26134 --has_weakness--> CWE-917",
+      "gold_index": 48,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-045",
+      "source": "negative",
+      "doc": "CAPEC-10",
+      "kind": "关系",
+      "content": "CAPEC-10 --implemented_by--> T1574.010",
+      "negative_reason": "原文技术是 T1190，不含 T1574.010",
+      "head_type": "AttackPattern",
+      "tail_type": "Technique"
+    },
+    {
+      "candidate_id": "T2-046",
+      "source": "negative",
+      "doc": "CVE-2023-34362",
+      "kind": "关系",
+      "content": "CVE-2023-34362 --has_weakness--> CWE-79",
+      "negative_reason": "原文写 CWE-89，不含 CWE-79",
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-047",
+      "source": "reference_gold",
+      "doc": "CVE-2026-57962",
+      "kind": "关系",
+      "content": "CVE-2026-57962 --affects_product--> cpe:2.3:a:mozilla:thunderbird:*:*:*:*:esr:*:*:*",
+      "gold_index": 10,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-048",
+      "source": "reference_gold",
+      "doc": "CVE-2020-1472",
+      "kind": "关系",
+      "content": "CVE-2020-1472 --affects_product--> cpe:2.3:o:microsoft:windows_server_2016:-:*:*:*:*:*:*:*",
+      "gold_index": 39,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-049",
+      "source": "reference_gold",
+      "doc": "CVE-2014-0160",
+      "kind": "关系",
+      "content": "CVE-2014-0160 --has_weakness--> CWE-125",
+      "gold_index": 34,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-050",
+      "source": "reference_gold",
+      "doc": "CVE-2026-57962",
+      "kind": "关系",
+      "content": "CVE-2026-57962 --has_weakness--> CWE-400",
+      "gold_index": 9,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-051",
+      "source": "reference_gold",
+      "doc": "CAPEC-1",
+      "kind": "关系",
+      "content": "CAPEC-1 --implemented_by--> T1574.010",
+      "gold_index": 14,
+      "head_type": "AttackPattern",
+      "tail_type": "Technique"
+    },
+    {
+      "candidate_id": "T2-052",
+      "source": "reference_gold",
+      "doc": "CAPEC-102",
+      "kind": "关系",
+      "content": "CWE-294 --relates_to_pattern--> CAPEC-102",
+      "gold_index": 21,
+      "head_type": "Weakness",
+      "tail_type": "AttackPattern"
+    },
+    {
+      "candidate_id": "T2-053",
+      "source": "reference_gold",
+      "doc": "CVE-2019-0708",
+      "kind": "关系",
+      "content": "CVE-2019-0708 --affects_product--> cpe:2.3:o:microsoft:windows_7:-:sp1:*:*:*:*:*:*",
+      "gold_index": 38,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-054",
+      "source": "reference_gold",
+      "doc": "CVE-2023-34362",
+      "kind": "关系",
+      "content": "CVE-2023-34362 --has_weakness--> CWE-89",
+      "gold_index": 52,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-055",
+      "source": "negative",
+      "doc": "CVE-2023-23397",
+      "kind": "关系",
+      "content": "CVE-2023-23397 --has_weakness--> CWE-89",
+      "negative_reason": "原文写 CWE-294，不含 CWE-89",
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-056",
+      "source": "reference_gold",
+      "doc": "cve_advisory_sample",
+      "kind": "关系",
+      "content": "CVE-2024-3400 --announced_in--> GHSA-xxxx-xxxx-xxxx",
+      "gold_index": 30,
+      "head_type": "Vulnerability",
+      "tail_type": "Advisory"
+    },
+    {
+      "candidate_id": "T2-057",
+      "source": "negative",
+      "doc": "CVE-2022-1388",
+      "kind": "关系",
+      "content": "CVE-2022-1388 --affects_product--> cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*",
+      "negative_reason": "原文产品是 f5:big-ip_access_policy_manager，不是 openssl",
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-058",
+      "source": "negative",
+      "doc": "CVE-2024-21762",
+      "kind": "关系",
+      "content": "CVE-2024-21762 --affects_product--> cpe:2.3:o:microsoft:windows_7:-:sp1:*:*:*:*:*:*",
+      "negative_reason": "原文产品是 fortinet:fortios，不是 windows_7",
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-059",
+      "source": "negative",
+      "doc": "CVE-2026-44040",
+      "kind": "关系",
+      "content": "CVE-2026-44040 --affects_product--> cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*",
+      "negative_reason": "原文产品是 uvnc:ultravnc，不是 log4j",
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-060",
+      "source": "reference_gold",
+      "doc": "CVE-2024-6387",
+      "kind": "关系",
+      "content": "CVE-2024-6387 --affects_product--> cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*",
+      "gold_index": 57,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-061",
+      "source": "reference_gold",
+      "doc": "CVE-2026-57963",
+      "kind": "关系",
+      "content": "CVE-2026-57963 --affects_product--> cpe:2.3:a:mozilla:thunderbird:*:*:*:*:esr:*:*:*",
+      "gold_index": 12,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-062",
+      "source": "negative",
+      "doc": "CVE-2025-31324",
+      "kind": "关系",
+      "content": "CVE-2025-31324 --affects_product--> cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*",
+      "negative_reason": "原文产品是 sap:netweaver，不是 log4j",
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-063",
+      "source": "reference_gold",
+      "doc": "CAPEC-101",
+      "kind": "关系",
+      "content": "CWE-97 --relates_to_pattern--> CAPEC-101",
+      "gold_index": 19,
+      "head_type": "Weakness",
+      "tail_type": "AttackPattern"
+    },
+    {
+      "candidate_id": "T2-064",
+      "source": "reference_gold",
+      "doc": "CAPEC-100",
+      "kind": "关系",
+      "content": "CWE-120 --relates_to_pattern--> CAPEC-100",
+      "gold_index": 17,
+      "head_type": "Weakness",
+      "tail_type": "AttackPattern"
+    },
+    {
+      "candidate_id": "T2-065",
+      "source": "reference_gold",
+      "doc": "CVE-2026-44040",
+      "kind": "关系",
+      "content": "CVE-2026-44040 --has_weakness--> CWE-338",
+      "gold_index": 3,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-066",
+      "source": "reference_gold",
+      "doc": "cve_advisory_sample",
+      "kind": "关系",
+      "content": "CVE-2024-3400 --affects_product--> cpe:2.3:o:paloaltonetworks:pan-os:*:*:*:*:*:*:*:*",
+      "gold_index": 26,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-067",
+      "source": "reference_gold",
+      "doc": "CVE-2023-34362",
+      "kind": "关系",
+      "content": "CVE-2023-34362 --affects_product--> cpe:2.3:a:progress:moveit_transfer:*:*:*:*:*:*:*:*",
+      "gold_index": 53,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-068",
+      "source": "negative",
+      "doc": "CVE-2014-0160",
+      "kind": "关系",
+      "content": "CVE-2014-0160 --has_weakness--> CWE-416",
+      "negative_reason": "原文写 CWE-125，不含 CWE-416",
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-069",
+      "source": "negative",
+      "doc": "cve_advisory_sample",
+      "kind": "关系",
+      "content": "cve_advisory_sample --belongs_to_tactic--> TA0002",
+      "negative_reason": "原文写归属于 TA0001，不含 TA0002",
+      "head_type": "Vulnerability",
+      "tail_type": "Tactic"
+    },
+    {
+      "candidate_id": "T2-070",
+      "source": "reference_gold",
+      "doc": "cve_advisory_sample",
+      "kind": "实体",
+      "content": "实体 Mitigation：patch management",
+      "gold_index": 33,
+      "head_type": null,
+      "tail_type": null
+    },
+    {
+      "candidate_id": "T2-071",
+      "source": "reference_gold",
+      "doc": "CAPEC-101",
+      "kind": "关系",
+      "content": "CAPEC-101 --implemented_by--> T1190",
+      "gold_index": 20,
+      "head_type": "AttackPattern",
+      "tail_type": "Technique"
+    },
+    {
+      "candidate_id": "T2-072",
+      "source": "reference_gold",
+      "doc": "CVE-2025-31324",
+      "kind": "关系",
+      "content": "CVE-2025-31324 --has_weakness--> CWE-434",
+      "gold_index": 60,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-073",
+      "source": "reference_gold",
+      "doc": "CVE-2025-0282",
+      "kind": "关系",
+      "content": "CVE-2025-0282 --has_weakness--> CWE-787",
+      "gold_index": 58,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-074",
+      "source": "reference_gold",
+      "doc": "CVE-2019-0708",
+      "kind": "关系",
+      "content": "CVE-2019-0708 --has_weakness--> CWE-416",
+      "gold_index": 37,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-075",
+      "source": "reference_gold",
+      "doc": "CVE-2026-44041",
+      "kind": "关系",
+      "content": "CVE-2026-44041 --has_weakness--> CWE-125",
+      "gold_index": 5,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    },
+    {
+      "candidate_id": "T2-076",
+      "source": "reference_gold",
+      "doc": "CVE-2017-0144",
+      "kind": "关系",
+      "content": "CVE-2017-0144 --affects_product--> cpe:2.3:o:microsoft:windows_7:-:sp1:*:*:*:*:*:*",
+      "gold_index": 36,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-077",
+      "source": "reference_gold",
+      "doc": "CVE-2014-0160",
+      "kind": "关系",
+      "content": "CVE-2014-0160 --affects_product--> cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*",
+      "gold_index": 35,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-078",
+      "source": "negative",
+      "doc": "CAPEC-101",
+      "kind": "关系",
+      "content": "CAPEC-101 --relates_to_pattern--> CWE-79",
+      "negative_reason": "原文关系是 CWE-97→CAPEC-101，不含 CWE-79",
+      "head_type": "AttackPattern",
+      "tail_type": "AttackPattern"
+    },
+    {
+      "candidate_id": "T2-079",
+      "source": "reference_gold",
+      "doc": "CVE-2026-41579",
+      "kind": "关系",
+      "content": "CVE-2026-41579 --affects_product--> cpe:2.3:a:linuxfoundation:runc:*:*:*:*:*:*:*:*",
+      "gold_index": 2,
+      "head_type": "Vulnerability",
+      "tail_type": "Product"
+    },
+    {
+      "candidate_id": "T2-080",
+      "source": "reference_gold",
+      "doc": "CVE-2023-23397",
+      "kind": "关系",
+      "content": "CVE-2023-23397 --has_weakness--> CWE-294",
+      "gold_index": 50,
+      "head_type": "Vulnerability",
+      "tail_type": "Weakness"
+    }
+  ]
+}

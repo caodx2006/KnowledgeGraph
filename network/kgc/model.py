@@ -187,32 +187,54 @@ def build_samples(cfg: dict, docs: List[dict], train_source: str) -> List[Tuple[
 
 
 def run(topic: str, train_source: str = "rule", eval_doc: str | None = None,
-        min_prob: float = 0.5, verbose: bool = True) -> dict:
+        min_prob: float = 0.5, verbose: bool = True, cv: bool = False) -> dict:
     cfg = S.load_topic(topic)
     docs = S.load_corpus(cfg)
     if len(docs) < 2:
         raise SystemExit("[model] 至少需要 2 篇语料（训练 / 评估分离，防止数据泄漏）")
 
-    eval_doc = eval_doc or sorted(d["doc_id"] for d in docs)[-1]
-    train_docs = [d for d in docs if d["doc_id"] != eval_doc]
-
-    samples = build_samples(cfg, train_docs, train_source)
-    if not samples:
-        raise SystemExit("[model] 未从训练文档得到弱标注样本，检查 patterns.yaml / lexicons.yaml")
-    types = sorted({l.split("-", 1)[1] for _, labs in samples for l in labs if l != "O"})
-
-    tagger = LogRegTagger().fit(samples)
     all_ents: List[S.Entity] = []
-    for doc in docs:
-        all_ents.extend(tagger.predict_entities(doc["text"], doc["doc_id"], min_prob))
+    types: set[str] = set()
+    samples_n = 0
+    if cv:
+        # 留一文档交叉验证（leave-one-document-out）：每篇文档都用其余文档训练的
+        # tagger 预测，避免“训练文档上的预测再参与全量评测”的样本内泄漏。
+        eval_doc = "leave-one-document-out"
+        train_docs: List[dict] = []
+        for test_doc in docs:
+            train = [d for d in docs if d["doc_id"] != test_doc["doc_id"]]
+            samples = build_samples(cfg, train, train_source)
+            if not samples:
+                continue
+            samples_n += len(samples)
+            types |= {l.split("-", 1)[1] for _, labs in samples for l in labs if l != "O"}
+            tagger = LogRegTagger().fit(samples)
+            all_ents.extend(tagger.predict_entities(test_doc["text"], test_doc["doc_id"], min_prob))
+        if not all_ents and not samples_n:
+            raise SystemExit("[model] 未从训练文档得到弱标注样本，检查 patterns.yaml / lexicons.yaml")
+        types_list = sorted(types)
+        folds = len(docs)
+    else:
+        eval_doc = eval_doc or sorted(d["doc_id"] for d in docs)[-1]
+        train_docs = [d for d in docs if d["doc_id"] != eval_doc]
+        samples = build_samples(cfg, train_docs, train_source)
+        if not samples:
+            raise SystemExit("[model] 未从训练文档得到弱标注样本，检查 patterns.yaml / lexicons.yaml")
+        types_list = sorted({l.split("-", 1)[1] for _, labs in samples for l in labs if l != "O"})
+        samples_n = len(samples)
+        tagger = LogRegTagger().fit(samples)
+        for doc in docs:
+            all_ents.extend(tagger.predict_entities(doc["text"], doc["doc_id"], min_prob))
+        folds = 1
     rels = rule_mod.extract_relations(cfg, docs, all_ents, method="model")
 
     payload = {
         "topic": topic, "method": "model",
         "backend": "sklearn.LogisticRegression(token-BIO)",
-        "min_prob": min_prob,
-        "train_source": train_source, "train_docs": sorted(d["doc_id"] for d in train_docs),
-        "eval_doc": eval_doc, "train_sentences": len(samples), "label_types": types,
+        "min_prob": min_prob, "cv": cv, "cv_folds": folds,
+        "train_source": train_source,
+        "train_docs": sorted(d["doc_id"] for d in train_docs) if not cv else [],
+        "eval_doc": eval_doc, "train_sentences": samples_n, "label_types": types_list,
         "entity_count": len(all_ents), "relation_count": len(rels),
         "entities": S.entities_to_json(all_ents),
         "relations": S.relations_to_json(rels),
@@ -221,8 +243,11 @@ def run(topic: str, train_source: str = "rule", eval_doc: str | None = None,
     }
     path = S.write_json(S.out_dir("extraction", topic) / f"{topic}_model.json", payload)
     if verbose:
-        print(f"[model] backend=LogReg(BIO) 训练句={len(samples)} 标签类型={types}")
-        print(f"[model] 训练文档={payload['train_docs']} 留出评估文档={eval_doc}")
+        print(f"[model] backend=LogReg(BIO) 训练句={samples_n} 标签类型={types_list}")
+        if cv:
+            print(f"[model] 留一文档交叉验证：{folds} 折，每篇文档由其余文档训练的模型预测")
+        else:
+            print(f"[model] 训练文档={payload['train_docs']} 留出评估文档={eval_doc}")
         print(f"[model] 解码阈值 min_prob={min_prob}（提高阈值 → 精度升、召回降，需在报告中给出取舍）")
         print(f"[model] 实体 {len(all_ents)} · 关系 {len(rels)} -> {path}")
     return payload
@@ -236,5 +261,6 @@ if __name__ == "__main__":
     ap.add_argument("--train-source", default="rule", choices=["rule", "gold"])
     ap.add_argument("--eval-doc", default=None)
     ap.add_argument("--min-prob", type=float, default=0.5)
+    ap.add_argument("--cv", action="store_true", help="留一文档交叉验证，避免训练文档样本内泄漏")
     a = ap.parse_args()
-    run(a.topic, a.train_source, a.eval_doc, a.min_prob)
+    run(a.topic, a.train_source, a.eval_doc, a.min_prob, cv=a.cv)

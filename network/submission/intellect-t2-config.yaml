@@ -1,0 +1,13 @@
+# Intellect Agent (Windows: %LOCALAPPDATA%\intellect\config.yaml) MCP 配置片段
+# 将下面的 mcp_servers 合并到已有配置中；Windows 反斜杠需双写或改用正斜杠。
+# 注意：本文件已合并到本机 Intellect Agent v0.7.4 的 config.yaml，并于 2026-12-18 完成实机验证。
+
+mcp_servers:
+  kg_t2:
+    command: "C:/KnowledgeGraph/group-repo/network/.venv/Scripts/python.exe"
+    args: ["-m", "kgc.mcp_server", "--topic", "t2-cve-attack"]
+    cwd: "C:/KnowledgeGraph/group-repo/network"
+    env:
+      PYTHONUTF8: "1"
+      PYTHONPATH: "C:/KnowledgeGraph/group-repo/network"
+    timeout: 60
